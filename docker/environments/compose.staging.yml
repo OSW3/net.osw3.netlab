@@ -1,0 +1,51 @@
+## ========================================================================
+## NetLab -- Docker Compose : Staging Environment 
+## ========================================================================
+##
+## Create the external network (only once):
+##    docker network create reverse-proxy-network
+##
+## ------------------------------------------------------------------------
+##
+## Start the containers:
+##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml up -d
+##
+## Reload the reverse proxy to take the new site into account:
+##    docker exec -it reverse-proxy-nginx nginx -t
+##    docker exec -it reverse-proxy-nginx nginx -s reload
+##
+## Stop:
+##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml down
+##
+## ------------------------------------------------------------------------
+##
+## Access:
+##   https://stage-netlab.osw3.net
+##
+## ========================================================================
+
+services:
+
+  server:
+    env_file:
+      - ../../.env
+      - ../../.env.staging
+
+  proxy:
+    env_file:
+      - ../../.env
+      - ../../.env.staging
+    volumes:
+      - ../containers/proxy/nginx/config/conf.d/default.staging.conf:/etc/nginx/conf.d/default.conf:ro
+
+  builder:
+    env_file:
+      - ../../.env
+      - ../../.env.staging
+
+  database:
+    env_file:
+      - ../../.env
+      - ../../.env.staging
+    ports:
+      - "${DATABASE_PORT_EXPOSED}:${DATABASE_PORT}"

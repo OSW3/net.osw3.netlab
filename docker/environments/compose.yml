@@ -1,0 +1,284 @@
+## ========================================================================
+## NetLab -- Docker Compose : Main Environment 
+## ========================================================================
+##
+## Create the external network (only once):
+##    docker network create reverse-proxy-network
+##
+## ------------------------------------------------------------------------
+##
+## Start the containers:
+##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.dev.yml up -d
+##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml up -d
+##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml up -d
+##
+## Reload the reverse proxy to take the new site into account:
+##    docker exec -it reverse-proxy-nginx nginx -t
+##    docker exec -it reverse-proxy-nginx nginx -s reload
+##
+## Stop:
+##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.dev.yml down
+##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml down
+##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml down
+##
+## ------------------------------------------------------------------------
+##
+## Access:
+##   http://netlab.local
+##   https://stage-netlab.osw3.net
+##   https://netlab.osw3.net
+##
+## ========================================================================
+
+## -----------------------------
+## Container Name
+## =============================
+name: "netlab"
+
+
+## -----------------------------
+## Container Services
+## =============================
+services:
+
+  ## -----------------------------
+  ## Application Server
+  ## -----------------------------
+  server:
+
+    ## Container name
+    ## --
+    ## Generally useful for direct access and management.
+    ## E.g.: docker exec -it netlab-server bash
+    container_name: "netlab-server"
+
+    ## Dockerfile image build configuration.
+    ## --
+    build:
+      context: ../../
+      dockerfile: docker/containers/server/php/Dockerfile
+      # args:
+      #   APP_ENV: ${APP_ENV:-dev}
+      #   APP_TIMEZONE: ${APP_TIMEZONE:-Europe/Paris}
+      #   SERVER_PORT: ${SERVER_PORT:-9000}
+      #   SERVER_MEMORY_LIMIT: ${SERVER_MEMORY_LIMIT:-512M}
+      #   SERVER_UPLOAD_MAX_FILESIZE: ${SERVER_UPLOAD_MAX_FILESIZE:-8M}
+      #   COMPOSER_ALLOW_SUPERUSER: ${COMPOSER_ALLOW_SUPERUSER:-1}
+
+    ## Environment variables.
+    ## -- 
+    # env_file:
+    #   - ../../.env
+    # environment:
+    #   # APP_NAME: ${APP_NAME:-NetLab Default}
+    #   APP_URI: ${APP_URI:-http://netlab.local}
+    #   APP_ENV: ${APP_ENV:-dev}
+    #   APP_DEBUG: ${APP_DEBUG:-false}
+    #   APP_SECRET: ${APP_SECRET:-your-secret-key}
+    #   APP_WORKDIR: ${APP_WORKDIR:-/var/www}
+    #   APP_TIMEZONE: ${APP_TIMEZONE:-Europe/Paris}
+    #   DATABASE_HOST: ${DATABASE_HOST:-database}
+    #   DATABASE_PORT: ${DATABASE_PORT:-3306}
+    #   DATABASE_NAME: ${DATABASE_NAME:-netlab}
+    #   DATABASE_USER: ${DATABASE_USER:-netlab}
+    #   DATABASE_PASSWORD: ${DATABASE_PASSWORD:-netlab}
+    #   DATABASE_PREFIX: ${DATABASE_PREFIX:-dev_}
+    #   PHP_PORT: ${SERVER_PORT:-9000}
+
+    #   TRUSTED_PROXIES: 127.0.0.1
+    #   CSS_OBFUSCATION_ENABLED: false
+    #   CSS_OBFUSCATION_MAPPING: css.map.json
+
+    ## Mount Volumes.
+    ## -- 
+    ## Maps the host project directory to the container's working directory.
+    ## Ensures changes in the host are reflected in the container.
+    volumes:
+      - ../../app:/var/www:rw
+
+    ## User and permissions
+    ## --
+    ## Specifies the user under which the container runs.
+    user: root
+
+    ## Service dependencies.
+    ## -- 
+    ## Ensures the server starts after the specified services are running.
+    depends_on:
+      - database
+
+    ## Networks the server container will connect to.
+    ## -- 
+    ## Allows communication with other services in the same network.
+    ## Multiple networks can be specified.
+    networks:
+      - netlab-network
+      - reverse-proxy-network
+    
+    ## Restart policy for the server container.
+    ## --
+    ## Ensures the server restarts automatically unless stopped manually.
+    ## Options: no | always | on-failure | unless-stopped
+    ## Default: none
+    restart: unless-stopped
+
+
+  ## -----------------------------
+  ## Network Proxy
+  ## -----------------------------
+  proxy:
+    
+    ## Container name
+    ## --
+    ## Generally useful for direct access and management.
+    ## E.g.: docker exec -it netlab-proxy bash
+    container_name: "netlab-proxy"
+
+    ## Dockerfile image build configuration.
+    ## --
+    build:
+      context: ../../
+      dockerfile: docker/containers/proxy/nginx/Dockerfile
+
+    ## Environment variables.
+    ## -- 
+    # env_file:
+    #   - ../../.env
+    # environment:
+    #   APP_URI: ${APP_URI:-http://netlab.local}
+    #   APP_WORKDIR: ${APP_WORKDIR:-/var/www}
+    #   NGINX_PORT: ${PROXY_PORT:-80}
+
+    ## Mount Volumes.
+    ## -- 
+    ## Maps the host project directory to the container's working directory.
+    ## Ensures changes in the host are reflected in the container.
+    volumes:
+      - ../../app:/var/www:ro
+      # - ../containers/proxy/nginx/config/conf.d/${PROXY_CONFIG_SOURCE:-default.conf}:/etc/nginx/conf.d/default.conf:ro
+    
+    ## Service dependencies.
+    ## -- 
+    ## Ensures the proxy starts after the specified services are running.
+    depends_on:
+      - server
+
+    ## Networks the proxy container will connect to.
+    ## -- 
+    ## Allows communication with other services in the same network.
+    ## Multiple networks can be specified.
+    networks:
+      - netlab-network
+      - reverse-proxy-network
+    
+    ## Restart policy for the proxy container.
+    ## --
+    ## Ensures the proxy restarts automatically unless stopped manually.
+    ## Options: no | always | on-failure | unless-stopped
+    ## Default: none
+    restart: unless-stopped
+
+
+  # -----------------------------
+  # Assets Builder
+  # -----------------------------
+  builder:
+
+    ## Container name
+    ## --
+    ## Generally useful for direct access and management.
+    ## E.g.: docker exec -it netlab-builder bash
+    container_name: "netlab-builder"
+
+    ## Dockerfile image build configuration.
+    ## --
+    ## This allows customization of the service setup.
+    build:
+      context: ../../
+      dockerfile: docker/containers/builder/node/Dockerfile
+
+    ## Environment variables.
+    ## -- 
+    # env_file:
+    #   - ../../.env
+    # environment:
+    #   APP_WORKDIR: ${APP_WORKDIR:-/var/www}
+
+    ## Mount Volumes.
+    ## -- 
+    ## Maps the host project directory to the container's working directory.
+    ## Ensures changes in the host are reflected in the container.
+    volumes:
+      - ../../app:/var/www:ro
+    
+    ## Restart policy for the builder container.
+    ## --
+    ## Ensures the builder restarts automatically unless stopped manually.
+    ## Options: no | always | on-failure | unless-stopped
+    ## Default: none
+    restart: "no"
+
+
+  # -----------------------------
+  # DATABASE (MariaDB)
+  # -----------------------------
+  database:
+
+    ## Container name
+    ## --
+    ## Generally useful for direct access and management.
+    ## E.g.: docker exec -it netlab-database mysql -u root -p
+    container_name: "netlab-database"
+
+    ## Dockerfile image build configuration.
+    ## --
+    ## This allows customization of the service setup.
+    build:
+      context: ../../
+      dockerfile: docker/containers/database/mariadb/Dockerfile
+
+    ## Environment variables.
+    ## -- 
+    # env_file:
+    #   - ../../.env
+    # environment:
+    #   MARIADATABASE_DATABASE: ${DATABASE_NAME:-netlab}
+    #   MARIADATABASE_USER: ${DATABASE_USER:-netlab}
+    #   MARIADATABASE_PASSWORD: ${DATABASE_PASSWORD:-netlab}
+    #   MARIADATABASE_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD:-root}
+    #   TZ: ${APP_TIMEZONE:-Europe/Paris}
+
+    ## Mount Volumes.
+    ## -- 
+    ## Maps the host project directory to the container's working directory.
+    ## Ensures changes in the host are reflected in the container.
+    volumes:
+      - ../../.database:/var/lib/mysql:rw
+
+    ## Networks the database container will connect to.
+    ## -- 
+    ## Allows communication with other services in the same network.
+    ## Multiple networks can be specified.
+    networks:
+      - netlab-network
+    
+    ## Restart policy for the database container.
+    ## --
+    ## Ensures the database restarts automatically unless stopped manually.
+    ## Options: no | always | on-failure | unless-stopped
+    ## Default: none
+    restart: unless-stopped
+
+
+## -----------------------------
+## Container Networks
+## =============================
+networks:
+
+  # Internal network
+  netlab-network:
+    driver: bridge
+  
+  # External proxy network
+  reverse-proxy-network:
+    external: true
