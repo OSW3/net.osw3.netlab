@@ -95,21 +95,7 @@ services:
     ## Options: no | always | on-failure | unless-stopped
     ## Default: none
     restart: unless-stopped
-
-    environment:
-      SYMFONY_BUNDLES: >-
-        claviska/simpleimage
-        gedmo/doctrine-extensions
-        ramsey/uuid-doctrine
-        symfony/orm-pack
-        symfony/form
-        symfony/validator
-        symfony/translation
-        symfony/twig-bundle
-        symfony/webpack-encore-bundle
-      SYMFONY_DEV_BUNDLES: |
-        doctrine/doctrine-fixtures-bundle
-        symfony/maker-bundle
+    
 
   ## -----------------------------
   ## Network Proxy
