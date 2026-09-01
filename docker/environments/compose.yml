@@ -101,7 +101,12 @@ services:
     environment:
       SYMFONY_BUNDLES: >-
         claviska/simpleimage
+        gedmo/doctrine-extensions
+        ramsey/uuid-doctrine
 
+
+        symfony/orm-pack
+        
         symfony/twig-bundle
         symfony/webpack-encore-bundle
 
@@ -109,14 +114,11 @@ services:
         symfony/maker-bundle
 
       _SYMFONY_BUNDLES: |
-        gedmo/doctrine-extensions
-        ramsey/uuid-doctrine
+        
+        
         composer/package-versions-deprecated
         doctrine/annotations
         doctrine/dbal
-        doctrine/doctrine-bundle
-        doctrine/doctrine-migrations-bundle
-        doctrine/orm
         gbprod/uuid-normalizer
         jms/serializer
         phpdocumentor/reflection-docblock
