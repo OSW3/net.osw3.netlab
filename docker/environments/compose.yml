@@ -21,6 +21,11 @@
 ##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml down
 ##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml down
 ##
+## Bash:
+##  docker exec -it netlab-server bash
+##  docker exec -it netlab-proxy bash
+##  docker exec -it netlab-database bash
+##
 ## ------------------------------------------------------------------------
 ##
 ## Access:
@@ -91,35 +96,39 @@ services:
     ## Default: none
     restart: unless-stopped
 
+# docker compose -f docker/environments/compose.yml -f docker/environments/compose.dev.yml exec server composer require 
+# docker compose -f docker/environments/compose.yml exec server composer require 
     environment:
       SYMFONY_BUNDLES: >-
-      
-      SYMFONY_DEV_BUNDLES: >-
+        claviska/simpleimage
+
+        symfony/twig-bundle
+        symfony/webpack-encore-bundle
+
+      SYMFONY_DEV_BUNDLES: |
+        symfony/maker-bundle
 
       _SYMFONY_BUNDLES: |
-        claviska/simpleimage
+        gedmo/doctrine-extensions
+        ramsey/uuid-doctrine
         composer/package-versions-deprecated
         doctrine/annotations
         doctrine/dbal
         doctrine/doctrine-bundle
         doctrine/doctrine-migrations-bundle
         doctrine/orm
-        gedmo/doctrine-extensions
         gbprod/uuid-normalizer
         jms/serializer
         phpdocumentor/reflection-docblock
         phpstan/phpdoc-parser
-        ramsey/uuid-doctrine
         sensio/framework-extra-bundle
         spipu/html2pdf
         stof/doctrine-extensions-bundle
-        symfony/asset
-        symfony/console
-        symfony/dotenv
+        
         symfony/expression-language
-        symfony/flex
+        
         symfony/form
-        symfony/framework-bundle
+        
         symfony/http-client
         symfony/http-foundation
         symfony/http-kernel
@@ -133,7 +142,7 @@ services:
         symfony/property-info
         symfony/proxy-manager-bridge
         symfony/routing
-        symfony/runtime
+        
         symfony/security-bundle
         symfony/security-csrf
         symfony/serializer
@@ -145,11 +154,9 @@ services:
         symfony/uid
         symfony/validator
         symfony/web-link
-        symfony/webpack-encore-bundle
-        symfony/yaml
+        
         symfonycasts/verify-email-bundle
         twig/extra-bundle
-        twig/twig
       _SYMFONY_DEV_BUNDLES: |
         doctrine/doctrine-fixtures-bundle
         phpunit/phpunit
