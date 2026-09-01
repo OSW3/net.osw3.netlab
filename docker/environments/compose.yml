@@ -96,80 +96,20 @@ services:
     ## Default: none
     restart: unless-stopped
 
-# docker compose -f docker/environments/compose.yml -f docker/environments/compose.dev.yml exec server composer require 
-# docker compose -f docker/environments/compose.yml exec server composer require 
     environment:
       SYMFONY_BUNDLES: >-
         claviska/simpleimage
         gedmo/doctrine-extensions
         ramsey/uuid-doctrine
-
-
         symfony/orm-pack
-        
-        symfony/twig-bundle
-        symfony/webpack-encore-bundle
-
-      SYMFONY_DEV_BUNDLES: |
-        symfony/maker-bundle
-
-      _SYMFONY_BUNDLES: |
-        
-        
-        composer/package-versions-deprecated
-        doctrine/annotations
-        doctrine/dbal
-        gbprod/uuid-normalizer
-        jms/serializer
-        phpdocumentor/reflection-docblock
-        phpstan/phpdoc-parser
-        sensio/framework-extra-bundle
-        spipu/html2pdf
-        stof/doctrine-extensions-bundle
-        
-        symfony/expression-language
-        
         symfony/form
-        
-        symfony/http-client
-        symfony/http-foundation
-        symfony/http-kernel
-        symfony/intl
-        symfony/mailer
-        symfony/mime
-        symfony/monolog-bundle
-        symfony/notifier
-        symfony/process
-        symfony/property-access
-        symfony/property-info
-        symfony/proxy-manager-bridge
-        symfony/routing
-        
-        symfony/security-bundle
-        symfony/security-csrf
-        symfony/serializer
-        symfony/serializer-pack
-        symfony/stimulus-bundle
-        symfony/string
+        symfony/validator
         symfony/translation
         symfony/twig-bundle
-        symfony/uid
-        symfony/validator
-        symfony/web-link
-        
-        symfonycasts/verify-email-bundle
-        twig/extra-bundle
-      _SYMFONY_DEV_BUNDLES: |
+        symfony/webpack-encore-bundle
+      SYMFONY_DEV_BUNDLES: |
         doctrine/doctrine-fixtures-bundle
-        phpunit/phpunit
-        symfony/browser-kit
-        symfony/css-selector
-        symfony/debug-bundle
         symfony/maker-bundle
-        symfony/phpunit-bridge
-        symfony/stopwatch
-        symfony/var-dumper
-        symfony/web-profiler-bundle
 
   ## -----------------------------
   ## Network Proxy

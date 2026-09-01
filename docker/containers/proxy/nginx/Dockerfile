@@ -12,7 +12,7 @@ RUN apk add --no-cache gettext curl
 
 # -- Expose Nginx port
 # -- Default is 80
-EXPOSE ${NGINX_PORT:-80}
+EXPOSE ${PROXY_PORT:-80}
 
 # -- Set working directory
 # -- Default: /var/www

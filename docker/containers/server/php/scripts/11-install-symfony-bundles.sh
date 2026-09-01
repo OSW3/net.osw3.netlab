@@ -4,26 +4,8 @@ set -eu
 
 APP_DIR="${APP_WORKDIR:-/var/www}"
 
-## Bundles permanents
-# BUNDLES=(
-#     "stof/doctrine-extensions-bundle"
-#     "doctrine/orm"
-#     "doctrine/doctrine-bundle"
-#     "symfony/serializer-pack"
-# )
-
-# ## Bundles de développement
-# DEV_BUNDLES=(
-#     "symfony/maker-bundle"
-#     "symfony/profiler-pack"
-#     "doctrine/doctrine-fixtures-bundle"
-# )
-
-
-
 IFS= read -ra BUNDLES <<< "${SYMFONY_BUNDLES:-}"
 IFS= read -ra DEV_BUNDLES <<< "${SYMFONY_DEV_BUNDLES:-}"
-
 
 
 install_bundle() {
