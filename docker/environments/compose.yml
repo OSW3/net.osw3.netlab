@@ -91,6 +91,76 @@ services:
     ## Default: none
     restart: unless-stopped
 
+    environment:
+      SYMFONY_BUNDLES: >-
+      
+      SYMFONY_DEV_BUNDLES: >-
+
+      _SYMFONY_BUNDLES: |
+        claviska/simpleimage
+        composer/package-versions-deprecated
+        doctrine/annotations
+        doctrine/dbal
+        doctrine/doctrine-bundle
+        doctrine/doctrine-migrations-bundle
+        doctrine/orm
+        gedmo/doctrine-extensions
+        gbprod/uuid-normalizer
+        jms/serializer
+        phpdocumentor/reflection-docblock
+        phpstan/phpdoc-parser
+        ramsey/uuid-doctrine
+        sensio/framework-extra-bundle
+        spipu/html2pdf
+        stof/doctrine-extensions-bundle
+        symfony/asset
+        symfony/console
+        symfony/dotenv
+        symfony/expression-language
+        symfony/flex
+        symfony/form
+        symfony/framework-bundle
+        symfony/http-client
+        symfony/http-foundation
+        symfony/http-kernel
+        symfony/intl
+        symfony/mailer
+        symfony/mime
+        symfony/monolog-bundle
+        symfony/notifier
+        symfony/process
+        symfony/property-access
+        symfony/property-info
+        symfony/proxy-manager-bridge
+        symfony/routing
+        symfony/runtime
+        symfony/security-bundle
+        symfony/security-csrf
+        symfony/serializer
+        symfony/serializer-pack
+        symfony/stimulus-bundle
+        symfony/string
+        symfony/translation
+        symfony/twig-bundle
+        symfony/uid
+        symfony/validator
+        symfony/web-link
+        symfony/webpack-encore-bundle
+        symfony/yaml
+        symfonycasts/verify-email-bundle
+        twig/extra-bundle
+        twig/twig
+      _SYMFONY_DEV_BUNDLES: |
+        doctrine/doctrine-fixtures-bundle
+        phpunit/phpunit
+        symfony/browser-kit
+        symfony/css-selector
+        symfony/debug-bundle
+        symfony/maker-bundle
+        symfony/phpunit-bridge
+        symfony/stopwatch
+        symfony/var-dumper
+        symfony/web-profiler-bundle
 
   ## -----------------------------
   ## Network Proxy
@@ -115,7 +185,6 @@ services:
     ## Ensures changes in the host are reflected in the container.
     volumes:
       - ../../app:/var/www:ro
-      # - ../containers/proxy/nginx/config/conf.d/${PROXY_CONFIG_SOURCE:-default.conf}:/etc/nginx/conf.d/default.conf:ro
     
     ## Service dependencies.
     ## -- 

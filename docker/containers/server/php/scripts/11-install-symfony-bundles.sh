@@ -5,28 +5,26 @@ set -eu
 APP_DIR="${APP_WORKDIR:-/var/www}"
 
 ## Bundles permanents
-BUNDLES=(
-    "stof/doctrine-extensions-bundle"
-    "doctrine/orm"
-    "doctrine/doctrine-bundle"
-    "symfony/serializer-pack"
-)
+# BUNDLES=(
+#     "stof/doctrine-extensions-bundle"
+#     "doctrine/orm"
+#     "doctrine/doctrine-bundle"
+#     "symfony/serializer-pack"
+# )
 
-## Bundles de développement
-DEV_BUNDLES=(
-    "symfony/maker-bundle"
-    "symfony/profiler-pack"
-    "doctrine/doctrine-fixtures-bundle"
-)
-
-
+# ## Bundles de développement
+# DEV_BUNDLES=(
+#     "symfony/maker-bundle"
+#     "symfony/profiler-pack"
+#     "doctrine/doctrine-fixtures-bundle"
+# )
 
 
 
-if [ ! -f "${APP_DIR}/composer.json" ]; then
-    echo "Impossible d’installer les bundles : composer.json absent."
-    exit 1
-fi
+IFS= read -ra BUNDLES <<< "${SYMFONY_BUNDLES:-}"
+IFS= read -ra DEV_BUNDLES <<< "${SYMFONY_DEV_BUNDLES:-}"
+
+
 
 install_bundle() {
     PACKAGE="$1"
@@ -61,8 +59,6 @@ install_dev_bundle() {
 }
 
 
-
-
 ## Bundles permanents
 # install_bundle "stof/doctrine-extensions-bundle"
 for bundle in "${BUNDLES[@]}"; do
@@ -74,5 +70,3 @@ done
 for bundle in "${DEV_BUNDLES[@]}"; do
     install_dev_bundle "$bundle"
 done
-
-
