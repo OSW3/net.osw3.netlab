@@ -7,7 +7,7 @@ TEMP_DIR="/tmp/job-minute-symfony"
 
 if [ ! -f "${PROJECT_DIR}/composer.json" ]; then
     rm -rf "${TEMP_DIR}"
-    composer create-project symfony/skeleton "${TEMP_DIR}" --no-install
+    composer create-project symfony/skeleton "${TEMP_DIR}"
     cp -a "${TEMP_DIR}/." "${PROJECT_DIR}/"
     rm -rf "${TEMP_DIR}"
 

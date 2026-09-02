@@ -22,7 +22,7 @@ cat > "${APP_WORKDIR:-/var/www}/.env" << EOF
 ## =============================
 
 # The application environment (e.g., dev, prod).
-APP_ENV=${APP_ENV:-dev}
+APP_ENV="${APP_ENV:-dev}"
 
 # The application debug mode (true or false).
 APP_DEBUG=${APP_DEBUG:-false}
@@ -48,7 +48,7 @@ TRUSTED_PROXIES=${TRUSTED_PROXIES:-null}
 ## Database configuration
 ## =============================
 
-# The database connection prefix (e.g., mysql, pgsql).
+# The database table prefix (e.g., dev_, abc123_).
 DATABASE_PREFIX=${DATABASE_PREFIX:-prefix_}
 
 # The database connection URL. This is used by the application to connect to the database.
@@ -76,7 +76,7 @@ MAILER_FROM=${MAILER_FROM:-null}
 MAILER_REPLY_TO=${MAILER_REPLY_TO:-null}
 
 # The name used as the sender for outgoing emails.
-MAILER_NAME=${MAILER_NAME:-null}
+MAILER_NAME="${MAILER_NAME:-}"
 
 # The mailer DSN (Data Source Name) for sending emails. This defines the protocol and connection details for the mailer service.
 MAILER_DSN=${MAILER_DSN:-null://null}
@@ -101,3 +101,4 @@ EOF
 ## -----------------------------
 
 chmod 600 "${APP_WORKDIR:-/var/www}/.env"
+chown www-data:www-data "${APP_WORKDIR:-/var/www}/.env"

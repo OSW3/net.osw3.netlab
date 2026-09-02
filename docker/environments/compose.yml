@@ -8,23 +8,24 @@
 ## ------------------------------------------------------------------------
 ##
 ## Start the containers:
-##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.dev.yml up -d
-##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml up -d
-##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml up -d
+##    docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.dev.yml up -d
+##    docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.staging.yml up -d
+##    docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.production.yml up -d
 ##
 ## Reload the reverse proxy to take the new site into account:
 ##    docker exec -it reverse-proxy-nginx nginx -t
 ##    docker exec -it reverse-proxy-nginx nginx -s reload
 ##
 ## Stop:
-##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.dev.yml down
-##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.staging.yml down
-##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml down
+##   docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.dev.yml down
+##   docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.staging.yml down
+##   docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.production.yml down
 ##
 ## Bash:
 ##  docker exec -it netlab-server bash
-##  docker exec -it netlab-proxy bash
+##  docker exec -it netlab-builder bash
 ##  docker exec -it netlab-database bash
+##  docker exec -it netlab-proxy bash
 ##
 ## ------------------------------------------------------------------------
 ##
@@ -166,7 +167,7 @@ services:
     ## Maps the host project directory to the container's working directory.
     ## Ensures changes in the host are reflected in the container.
     volumes:
-      - ../../app:/var/www:ro
+      - ../../app:/var/www:rw
     
     ## Restart policy for the builder container.
     ## --

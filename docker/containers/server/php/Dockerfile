@@ -76,7 +76,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # -- Expose PHP-FPM port
 # -- Default is 9000
-# EXPOSE ${PHP_PORT}
+EXPOSE ${SERVER_PORT:-9000}
 
 # -- Set working directory
 # -- Default: /var/www

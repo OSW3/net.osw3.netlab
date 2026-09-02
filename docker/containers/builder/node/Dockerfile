@@ -6,7 +6,7 @@
 # -- https://hub.docker.com/_/node
 # Use `node:20-bullseye` for Max OS compatibility
 # FROM node:20-bullseye
-FROM node:20
+FROM node:24
 # FROM --platform=linux/amd64 node:20
 
 # -- Install system dependencies
