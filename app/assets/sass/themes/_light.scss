@@ -1,0 +1,47 @@
+// * ------------------------ ./assets/sass/themes/light -----------------------
+// *
+// *    Theme: Light
+// *
+// * ---------------------------------------------------------------------------
+
+@use "sass:map";
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/themes';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+
+@use './light/alert';
+@use './light/announcement';
+@use './light/navbar';
+
+
+// * Theme properties
+// * ---------------------------------------------
+
+$name: 'light';
+$props: ();
+$isDefault: true;
+
+
+// * Custom variables
+// * ---------------------------------------------
+
+// Main / Global element (for reset)
+$props: map.merge($props, (
+    'main-color'    : var(--#{$prefix}red),
+    'main--bg-color': var(--#{$prefix}gray-300),
+));
+
+
+// * Custom components
+// * ---------------------------------------------
+
+$props: map.merge($props, alert.$props);
+$props: map.merge($props, announcement.$props);
+$props: map.merge($props, navbar.$props);
+
+
+
+// * Theme export
+// * ---------------------------------------------
+
+@include themes.add($name, $props, $isDefault);

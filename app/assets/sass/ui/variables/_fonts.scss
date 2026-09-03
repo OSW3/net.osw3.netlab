@@ -1,0 +1,23 @@
+// * -------------------- ./assets/sass/variables/fonts.scss -------------------
+// *
+// *    Customize Fonts of Symfony UX
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/fonts' as store;
+
+
+// * Replace default basis properties
+// * ---------------------------------------------
+
+@include store.base-font-size(16px);
+
+
+
+// * Add your fonts definition
+// * ---------------------------------------------
+
+@include store.add((montserrat: (
+    family: "'Montserrat', serif",
+    source: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap'
+)));

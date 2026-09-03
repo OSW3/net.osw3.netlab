@@ -1,0 +1,18 @@
+// * --------------------- ./assets/sass/themes/light/alert --------------------
+// *
+// *    Theme       : Light
+// *    Component   : Alert
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+
+
+// With default value
+// --
+$props: (
+    'alert--color'       : var(--#{$prefix}black),
+    'alert--bg-color'    : var(--#{$prefix}gray-300),
+    'alert--border-color': var(--#{$prefix}black),
+);

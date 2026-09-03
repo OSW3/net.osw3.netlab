@@ -1,0 +1,22 @@
+// * ------------------- ./assets/sass/components/brand.scss -------------------
+// *
+// *    Customize brand components
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/spaces';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/brand';
+
+@include brand.setBreakpoints((phone, tablet));
+// @include brand.padding-x(spaces.$base * .6);
+// @include brand.padding-y(spaces.$base * .8);
+// @include brand.primary-font-family(var(--#{prefix.$prefix}font-open-sans));
+// @include brand.primary-font-size(fonts.$base-font-size * 1.5);
+// @include brand.primary-font-weight(100 * 6);
+// @include brand.secondary-font-family(var(--#{prefix.$prefix}font-monospace));
+// @include brand.secondary-font-size(fonts.$base-font-size * .8);
+// @include brand.secondary-font-weight(100 * 4);
+// @include brand.tagline-offset((spaces.$base * .5) * -1);
+// @include brand.transition-delay(var(--#{prefix.$prefix}transition-normal));
+// @include brand.transition-type(ease-in-out);

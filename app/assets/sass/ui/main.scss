@@ -1,0 +1,111 @@
+// * ------------------- ./assets/sass/vendor/symfony-ux.scss ------------------
+// *
+// *    Vendor: Symfony UX
+// *    Load Symfony UX Layout & Component
+// *
+// * ---------------------------------------------------------------------------
+
+
+
+// * Themes
+// * ---------------------------------------------
+
+@use '../themes/light';
+
+
+
+// * Customization
+// * ---------------------------------------------
+
+// * Base
+
+@use './variables/breakpoints' as *;
+@use './variables/colors' as *;
+@use './variables/fonts' as *;
+@use './variables/grid' as *;
+@use './variables/palette' as *;
+@use './variables/spaces' as *;
+@use './variables/transitions' as *;
+
+
+// * Components
+
+// @use './components/accordion' as *;
+// @use './components/alert' as *;
+@use './components/announcement' as *;
+// @use './components/avatar' as *;
+// @use './components/badge' as *;
+@use './components/brand' as *;
+@use './components/breadcrumb' as *;
+// @use './components/button' as *;
+@use './components/button' as *;
+// @use './components/calendar' as *;
+// @use './components/card' as *;
+// @use './components/carousel' as *;
+// @use './components/chip' as *;
+// @use './components/cookie-box' as *;
+@use './components/copyright' as *;
+// @use './components/cover' as *;
+// @use './components/date-picker' as *;
+// @use './components/dialog' as *;
+// @use './components/dropdown' as *;
+// @use './components/gallery' as *;
+// @use './components/hero' as *;
+@use './components/navbar' as *;
+@use './components/link' as *;
+// @use './components/loading' as *;
+@use './components/map' as *;
+// @use './components/media' as *;
+@use './components/menu' as *;
+// @use './components/navigation' as *;
+// @use './components/offcanvas' as *;
+// @use './components/pagination' as *;
+// @use './components/popover' as *;
+// @use './components/quiz' as *;
+// @use './components/rating' as *;
+// @use './components/rotator' as *;
+@use './components/scroll-to-top' as *;
+// @use './components/search-bar' as *;
+// @use './components/segment' as *;
+// @use './components/stepper' as *;
+// @use './components/switch' as *;
+// @use './components/tabs' as *;
+// @use './components/thumbnail' as *;
+// @use './components/ticker' as *;
+@use './components/toast' as *;
+
+
+// * Builders
+// * ----------------------------------------------
+
+// * Base
+
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/root';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/palette';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/reset';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/containers';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/gaps';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/grid';
+
+
+// * Components
+
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/alert';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/announcement';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/brand';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/breadcrumb';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/button';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/callout';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/copyright';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/form-widget';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/icon';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/link';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/map';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/menu';
+// @use './../../../vendor/osw3/symfony-ux/assets/sass/builders/nav';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/navbar';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/rating';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/rotator';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/scroll-to-top';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/ticker';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/builders/toast';

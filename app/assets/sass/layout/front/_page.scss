@@ -1,0 +1,70 @@
+// ************************************************************************** //
+// *
+// *    Layout: Page
+// *
+// ************************************************************************** //
+
+// @use './../../../../vendor/osw3/symfony-ux/assets/sass/abstracts/mixins/spaces';
+
+// .site-content {
+//     border: 10px solid red;
+
+//     @include spaces.padding-y($spacer * 3);
+//     flex-grow: 1;
+// }
+
+// .page {
+
+//     &-header {
+//         // border: 3px solid red;
+        
+//         @include spaces.padding-y($spacer * 3);
+//     }
+
+//     &-title {
+//         // // border: 3px solid red;
+//         // font-size: $spacer * 5;
+//         // color: $gray-200;
+//         // text-align: center;
+//         // text-transform: uppercase;
+//         // font-weight: 700;
+//         // font-family: "Concert One", sans-serif;
+//         // letter-spacing: 5px;
+//     }
+
+//     &-subtitle {
+//         // margin-top: -50px;
+//         // // border: 3px solid red;
+//         // font-size: 1.8rem;
+//         // color: $deep-sky-blue;
+//         // color: $apple;
+//         // text-align: center;
+//         // letter-spacing: 5px;
+//         // font-family: "Concert One", sans-serif;
+//     }
+
+//     &-content {
+//         // border: 10px solid green;
+
+//         @include spaces.padding-y($spacer * 3);
+//         flex-grow: 1;
+//     }
+
+//     &-footer {
+//         // border: 10px solid pink;
+//         // @include spaces.padding-y($spacer * 3);
+//         @include spaces.padding($spacer, 0, $spacer * 3, 0);
+//     }
+
+//     &-alerts {
+//         // border: 3px solid red;
+//         position: fixed;
+//         top: 4rem;
+//         left: 0;
+//         right: 0;
+//         height: 0;
+//         // width: 0;
+
+//         // padding-top: 4rem;
+//     }
+// }

@@ -1,0 +1,14 @@
+// * ----------------- ./assets/sass/components/breadcrumb.scss ----------------
+// *
+// *    Customize breadcrumb components
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/breadcrumb';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+
+@include breadcrumb.setSeparatorSymbol(›);
+@include breadcrumb.setTransition(true);
+@include breadcrumb.setTransitionDelay(var(--#{$prefix}transition-normal));
+@include breadcrumb.setTransitionType(ease-in-out);

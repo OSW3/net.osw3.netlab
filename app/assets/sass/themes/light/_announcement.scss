@@ -1,0 +1,21 @@
+// * ----------------- ./assets/sass/themes/light/announcement -----------------
+// *
+// *    Theme       : Light
+// *    Component   : Announcement
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+
+
+// With default value
+// --
+$props: (
+    'announcement--color'              : var(--#{$prefix}white),
+    'announcement--color--hover'       : var(--#{$prefix}white),
+    'announcement--bg-color'           : var(--#{$prefix}pumpkin),
+    'announcement--bg-color--hover'    : var(--#{$prefix}orange),
+    'announcement--border-color'       : null,
+    'announcement--border-color--hover': null,
+);

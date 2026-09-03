@@ -122,12 +122,12 @@ Ces comportements sont normaux et font partie intégrante du cycle de validation
 
 ---
 
-<table width="100%">
-  <tr>
-    <td align="left">
+<table width="100%" style="width:100% !important;">
+  <tr style="border:0 !important">
+    <td align="left" style="border:0 !important">
       <a href="00_introduction.md">00 - Introduction</a>
     </td>
-    <td align="right">
+    <td align="right" style="border:0 !important">
       <a href="02_repository.md">02 - Repository</a>
     </td>
   </tr>

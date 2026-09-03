@@ -1,0 +1,25 @@
+// * ------------------- ./assets/sass/components/header.scss ------------------
+// *
+// *    Customize header components
+// *
+// * ---------------------------------------------------------------------------
+
+@use 'sass:map';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/navbar';
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/breakpoints';
+$prefix: prefix.$prefix;
+$breakpoints: breakpoints.$breakpoints;
+
+.#{$prefix}navbar {
+    @if map.has-key($breakpoints, navbar.$expand-at) {
+        @media (min-width: map.get($breakpoints, navbar.$expand-at)) {
+            & {
+                border-bottom: 1px solid var(--#{$prefix}navbar--border-color);
+                &:hover {
+                    border-bottom-color: var(--#{$prefix}navbar--border-color--hover);
+                }
+            }
+        }
+    }
+}

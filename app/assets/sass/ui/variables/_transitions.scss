@@ -1,0 +1,22 @@
+// * ----------------- ./assets/sass/variables/transitions.scss ----------------
+// *
+// *    Customize transitions
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/transitions' as store;
+
+
+// * Customize transition base delay
+// * ---------------------------------------------
+
+@include store.base(1s);
+
+
+// * Customize transition ratio delay
+// * ---------------------------------------------
+
+/// Uncomment to override the ux.yaml settings
+@include store.ratio('slow', 0.8);
+@include store.ratio('normal', 0.3);
+@include store.ratio('fast', 0.1);

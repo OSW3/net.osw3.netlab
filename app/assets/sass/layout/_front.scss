@@ -1,0 +1,51 @@
+// * ------------------------ ./assets/layout/front.scss -----------------------
+// *
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.site {
+    &-header {
+        // border: 10px solid red;
+    }
+    &-content {
+        // border: 10px solid pink;
+        flex-grow: 1;
+    }
+    &-footer {
+        // border: 10px solid green;
+    }
+}
+
+.page{
+    &-header {
+        // border: 3px solid gray;
+        background-color: var(--#{$prefix}main--bg-color);
+        padding: 2rem 0;
+    }
+    &-content {
+        // border: 3px solid red;
+        padding: 2rem 0;
+    }
+    &-footer {
+        // border: 3px solid blue;
+    }
+
+    &-title {
+    }
+
+    &-title + &-lead {
+        margin-top: 1rem;
+    }
+    &-lead {
+        font-size: 1.2rem;
+        margin: 0;
+    }
+}

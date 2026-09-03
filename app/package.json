@@ -1,12 +1,22 @@
 {
     "devDependencies": {
-        "@babel/core": "^8.0.0",
-        "@babel/preset-env": "^8.0.0",
-        "@symfony/webpack-encore": "^7.0.0",
+        "@babel/core": "^8.0.1",
+        "@babel/preset-env": "^8.0.2",
+        "@hotwired/stimulus": "^3.2.2",
+        "@symfony/stimulus-bridge": "^4.0.1",
+        "@symfony/webpack-encore": "^7.2.0",
         "babel-plugin-polyfill-corejs3": "^1.0.0",
-        "core-js": "^3.49.0",
-        "webpack": "^5.82",
-        "webpack-cli": "^7.0.0"
+        "core-js": "^3.50.0",
+        "file-loader": "^6.2.0",
+        "postcss-loader": "^8.2.1",
+        "regenerator-runtime": "^0.14.1",
+        "sass": "^1.103.1",
+        "sass-loader": "^17.0.1",
+        "ts-loader": "^9.6.2",
+        "typescript": "^6.0.3",
+        "webpack": "^5.110.3",
+        "webpack-cli": "^7.2.3",
+        "webpack-notifier": "^1.15.0"
     },
     "license": "UNLICENSED",
     "private": true,
@@ -15,5 +25,9 @@
         "dev": "encore dev",
         "watch": "encore dev --watch",
         "build": "encore production --progress"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^7.3.1",
+        "dotenv": "^17.4.2"
     }
 }

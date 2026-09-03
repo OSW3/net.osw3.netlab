@@ -1,0 +1,11 @@
+// * ------------------- ./assets/sass/components/map.scss ------------------
+// *
+// *    Customize map components
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/menu';
+$prefix: prefix.$prefix;
+
+// @include menu.setExpandAt(tablet);

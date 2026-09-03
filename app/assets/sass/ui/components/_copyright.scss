@@ -1,0 +1,20 @@
+// * ----------------- ./assets/sass/components/copyright.scss -----------------
+// *
+// *    Customize copyright components
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/fonts';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/spaces';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/copyright';
+
+
+// @include copyright.setCursor(default);
+// @include copyright.setFontFamily(var(--#{prefix.$prefix}font-open-sans));
+// @include copyright.setFontSize(fonts.$base-font-size * .8);
+// @include copyright.setFontWeight(100 * 4);
+// @include copyright.setPaddingX(spaces.$base * .6);
+// @include copyright.setPaddingY(spaces.$base * .8);
+// @include copyright.setTransitionDelay(var(--#{prefix.$prefix}transition-normal));
+// @include copyright.setTransitionType(ease-in-out);

@@ -1,0 +1,57 @@
+// * ------------------- ./assets/sass/variables/palette.scss ------------------
+// *
+// *    Customize the palette
+// *
+// *    - Customize palette names
+// *    - Additional palette
+// *    - Useless palette
+// *    - palettes declination
+// *
+// * ---------------------------------------------------------------------------
+
+@use "sass:map";
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/colors' as stored-colors;
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/palette' as store;
+
+
+// * Replace defaults names
+// * ---------------------------------------------
+
+@include store.replace((
+    'primary'  : 'primary',
+    'secondary': 'secondary',
+    'success'  : 'success',
+    'danger'   : 'danger',
+    'warning'  : 'warning',
+    'info'     : 'info',
+    'light'    : 'light',
+    'dark'     : 'dark',
+    // 'muted'    : 'muted',
+));
+
+
+// * Add your UI Color definition to the palette storage
+// * ---------------------------------------------
+@include store.add((
+    // success: rgb(39, 198, 195),
+    my-custom-palette: map.get(stored-colors.$colors, 'pumpkin'),
+    // presque-blanc: map.get(stored-colors.$colors, 'presque-blanc'),
+));
+
+
+// * Define palette declinations
+// * ---------------------------------------------
+
+// @include store.declinations((
+//     'dark': (
+//         emphasis: tint 20%,
+//         subtle: tint 60%,
+//         // custom: tint 60%,
+//     ),
+// ));
+
+
+// * Remove useless palette
+// * ---------------------------------------------
+
+// @include store.remove(('light', 'dark'));

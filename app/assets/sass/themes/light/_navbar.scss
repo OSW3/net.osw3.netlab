@@ -1,0 +1,62 @@
+// * ----------------- ./assets/sass/themes/light/announcement -----------------
+// *
+// *    Theme       : Light
+// *    Component   : Announcement
+// *
+// * ---------------------------------------------------------------------------
+
+@use "sass:map";
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+$props: ();
+
+
+// With default value
+// --
+
+// The bar
+// $props: map.merge($props, (
+//     // All navbar texts and links
+//     'navbar--color'          : var(--#{$prefix}gray-600),
+//     'navbar--color--hover'   : var(--#{$prefix}black),
+//     'navbar--color--active'  : var(--#{$prefix}red),
+
+//     // Menu Item
+//     'navbar--item--bg-color'            : transparent,
+//     'navbar--item--bg-color--hover'     : transparent,
+//     'navbar--item--bg-color--active'    : transparent,
+    
+//     // The bar
+//     'navbar--bg-color'           : var(--#{$prefix}gray-100),
+//     'navbar--bg-color--hover'    : var(--#{$prefix}gray-200),
+//     // 'navbar--border-color'       : var(--#{$prefix}red),
+//     // 'navbar--border-color--hover': var(--#{$prefix}gray-300),
+// ));
+
+// The Offcanvas
+// $props: map.merge($props, (
+//     'navbar--offcanvas--backdrop': var(--#{$prefix}black),
+//     'navbar--offcanvas--bg-color': var(--#{$prefix}white),
+// ));
+
+// The SubNav
+// $props: map.merge($props, (
+//     'navbar--subnav--border-color'         : var(--#{$prefix}gray-300),
+//     'navbar--subnav--bg-color'             : var(--#{$prefix}white),
+//     'navbar--subnav--bg-color--hover'      : var(--#{$prefix}white),
+//     'navbar--subnav-item--color'           : var(--#{$prefix}gray-800),
+//     'navbar--subnav-item--color--hover'    : var(--#{$prefix}black),
+//     'navbar--subnav-item--color--active'   : var(--#{$prefix}black),
+//     'navbar--subnav-item--bg-color'        : transparent,
+//     'navbar--subnav-item--bg-color--hover' : var(--#{$prefix}gray-200),
+//     'navbar--subnav-item--bg-color--active': var(--#{$prefix}gray-200),
+// ));
+
+
+// Additional variables
+// > Not defined in the default list
+// > Used in custom component file (assets/sass/components/_navbar.scss)
+$props: map.merge($props, (
+    'navbar--border-color'       : var(--#{$prefix}gray-300),
+    'navbar--border-color--hover': var(--#{$prefix}gray-300),
+));

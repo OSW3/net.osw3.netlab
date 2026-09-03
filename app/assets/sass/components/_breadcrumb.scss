@@ -1,0 +1,44 @@
+
+@use './../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+$prefix: prefix.$prefix;
+
+.breadcrumb {
+    // border: 1px solid red;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+
+    &-item {
+        margin: 0;
+        display: flex;
+        flex-direction: row;
+        font-size: .9rem;
+        color: var(--#{$prefix}gray-600);
+        transition: color .3s;
+
+        & a:hover {
+            color: var(--#{$prefix}gray-900);
+            text-decoration: none;
+        }
+    }
+
+
+
+
+    @if false {
+        &-item:not(:last-child)::after {
+            content: "›";
+            padding: 0 .5rem;
+        }
+    }
+
+    @if true {
+        &-item::before {
+            content: "›";
+            padding: 0 .5rem;
+        }
+    }
+
+}

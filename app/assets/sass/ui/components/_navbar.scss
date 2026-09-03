@@ -1,0 +1,11 @@
+// * ------------------- ./assets/sass/components/header.scss ------------------
+// *
+// *    Customize header components
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/navbar';
+$prefix: prefix.$prefix;
+
+// @include header.setExpandAt(laptop);

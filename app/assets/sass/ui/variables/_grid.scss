@@ -1,0 +1,15 @@
+// * ----------------- ./assets/sass/variables/grid.scss ----------------
+// *
+// *    Customize Grid
+// *
+// *    - Customize the grid divisions
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/grid';
+
+
+// * Customize the grid divisions
+// * ---------------------------------------------
+
+@include grid.divisions(12);

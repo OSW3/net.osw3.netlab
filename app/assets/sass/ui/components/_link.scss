@@ -1,0 +1,25 @@
+// * -------------------- ./assets/sass/components/link.scss -------------------
+// *
+// *    Customize link components
+// *
+// * ---------------------------------------------------------------------------
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+// @use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/fonts';
+// @use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/spaces';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/link';
+
+
+@include link.setCursor(pointer);
+@include link.setTextDecoration(none, none, none);
+
+@include link.setTransition(true);
+@include link.setTransitionDelay(var(--#{prefix.$prefix}transition-normal));
+@include link.setTransitionType(ease-in-out);
+
+
+// #{prefix.$prefix}link {
+//     &:hover {
+//         background-color: red;
+//     } 
+// }

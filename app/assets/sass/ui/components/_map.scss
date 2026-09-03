@@ -1,0 +1,11 @@
+// * ------------------- ./assets/sass/components/map.scss ------------------
+// *
+// *    Customize map components
+// *
+// * ---------------------------------------------------------------------------
+
+// @use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/prefix';
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/map';
+
+
+@include map.setOffset(50px);

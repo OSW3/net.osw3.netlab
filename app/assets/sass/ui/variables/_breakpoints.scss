@@ -1,0 +1,70 @@
+// * ----------------- ./assets/sass/variables/breakpoints.scss ----------------
+// *
+// *    Customize Breakpoints & Containers
+// *
+// *    - Customize breakpoints names
+// *    - Customize breakpoints values
+// *    - Customize containers values
+// *    - Add custom breakpoints and containers
+// *    - Remove useless breakpoints
+// *
+// * ---------------------------------------------------------------------------
+
+
+@use './../../../../vendor/osw3/symfony-ux/assets/sass/storages/breakpoints' as store;
+
+
+// * Customize breakpoints names
+// * ---------------------------------------------
+
+@include store.replace-names((
+    'phone'  : 'phone',
+    'tablet' : 'tablet',
+    'laptop' : 'laptop',
+    'desktop': 'desktop',
+    'wide'   : 'wide',
+    'ultra'  : 'ultra',
+));
+
+
+// * Customize breakpoints values
+// * ---------------------------------------------
+
+@include store.replace-breakpoints-values((
+    'phone'  : 576px,
+    'tablet' : 768px,
+    'laptop' : 992px,
+    'desktop': 1200px,
+    'wide'   : 1400px,
+    'ultra'  : 1600px,
+));
+
+
+// * Customize containers values
+// * ---------------------------------------------
+
+@include store.replace-containers-values((
+    'phone'  : 540px,
+    'tablet' : 720px,
+    'laptop' : 960px,
+    'desktop': 1140px,
+    'wide'   : 1440px,
+    'ultra'  : 1520px,
+));
+
+
+// * Add custom breakpoints and containers
+// * ---------------------------------------------
+
+@include store.add((
+    'ultra-wide': (
+        breakpoint: 1800px, 
+        container: 1740px
+    )
+));
+
+
+// * Remove useless breakpoints
+// * ---------------------------------------------
+
+@include store.remove(('tablet'));
