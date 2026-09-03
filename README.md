@@ -21,11 +21,11 @@ Aucune fonctionnalité présente dans NetLab n'est considérée comme stable ou 
 
 ---
 
-## Quick start
+## Démarrage rapide
 
 ```bash
-git clone git@github.com:OSW3-NetLab/app.netlab.symfony.git
-cd app.netlab.symfony
+git clone git@github.com:OSW3/net.osw3.netlab.git
+cd net.osw3.netlab
  
 docker compose \
   --env-file .env \
@@ -61,6 +61,7 @@ Reverse proxy
   ▼
 NetLab
   │
+  ├── proxy
   ├── server
   ├── builder
   └── database
@@ -138,9 +139,9 @@ docker/
 
 ---
 
-## Access
+## Accès
 
-### Development
+### Développement
 
 * [http://netlab.local](http://netlab.local)
 
@@ -163,7 +164,7 @@ docker/
 ### Main repository
 
 * [https://github.com/OSW3/net.osw3.netlab](https://github.com/OSW3/net.osw3.netlab)
-* [https://github.com/OSW3/net.osw3.netlab.get](https://github.com/OSW3/net.osw3.netlab.get)
+* [https://github.com/OSW3/net.osw3.netlab.git](https://github.com/OSW3/net.osw3.netlab.git)
 
 ### SSH repository
 
@@ -194,7 +195,7 @@ docker/
 
 ---
 
-## Out of scope
+## Hors périmetre
 
 * hébergement d’applications métier en production ;
 * fourniture d’un service public ou commercial ;
