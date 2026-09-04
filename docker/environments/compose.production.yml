@@ -7,15 +7,35 @@
 ##
 ## ------------------------------------------------------------------------
 ##
-## Start the containers:
-##    docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml up -d
+## Build and run the containers:
+##    docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.production.yml up -d
+##
+## Stop and remove the containers:
+##   docker compose --env-file .env -f docker/environments/compose.yml -f docker/environments/compose.production.yml down
 ##
 ## Reload the reverse proxy to take the new site into account:
 ##    docker exec -it reverse-proxy-nginx nginx -t
 ##    docker exec -it reverse-proxy-nginx nginx -s reload
 ##
-## Stop:
-##   docker compose -f docker/environments/compose.yml -f docker/environments/compose.production.yml down
+## Start the containers:
+##  docker start netlab-server netlab-builder netlab-database netlab-proxy
+##  docker start netlab-server
+##  docker start netlab-builder
+##  docker start netlab-database
+##  docker start netlab-proxy
+##
+## Stop the containers:
+##  docker stop netlab-server netlab-builder netlab-database netlab-proxy
+##  docker stop netlab-server
+##  docker stop netlab-builder
+##  docker stop netlab-database
+##  docker stop netlab-proxy
+##
+## Bash access to the containers:
+##  docker exec -it netlab-server bash
+##  docker exec -it netlab-builder bash
+##  docker exec -it netlab-database bash
+##  docker exec -it netlab-proxy bash
 ##
 ## ------------------------------------------------------------------------
 ##

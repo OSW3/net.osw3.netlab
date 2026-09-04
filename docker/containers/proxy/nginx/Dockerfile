@@ -16,7 +16,7 @@ EXPOSE ${PROXY_PORT:-80}
 
 # -- Set working directory
 # -- Default: /var/www
-WORKDIR ${APP_WORKDIR:-/var/www}
+WORKDIR /var/www
 
 # -- Command to run Nginx
 # -- This starts the Nginx web server

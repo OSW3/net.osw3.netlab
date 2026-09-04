@@ -11,7 +11,7 @@ set -euo pipefail
 ## Generate .env File
 ## -----------------------------
 
-cat > "${APP_WORKDIR:-/var/www}/.env" << EOF
+cat > "/var/www/.env" << EOF
 ## ========================================================================
 ## ${APP_NAME} - ${APP_ENV} Environment Configuration
 ## Generated at $(date -u +"%Y-%m-%d %H:%M:%S UTC")
@@ -100,5 +100,5 @@ EOF
 ## Set Secure Permissions
 ## -----------------------------
 
-chmod 600 "${APP_WORKDIR:-/var/www}/.env"
-chown www-data:www-data "${APP_WORKDIR:-/var/www}/.env"
+chmod 600 "/var/www/.env"
+chown www-data:www-data "/var/www/.env"

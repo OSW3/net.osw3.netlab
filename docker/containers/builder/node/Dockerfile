@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y bash
 
 # -- Set working directory
 # -- Default: /var/www
-WORKDIR ${APP_WORKDIR:-/var/www}
+WORKDIR /var/www
 
 # -- Keep the container running
 # -- This is useful for development purposes

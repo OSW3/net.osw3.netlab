@@ -2,20 +2,17 @@
 
 set -eu
 
-PROJECT_DIR="/var/www"
-TEMP_DIR="/tmp/job-minute-symfony"
+if [ ! -f "/var/www/composer.json" ]; then
+    rm -rf "/tmp/symfony"
+    composer create-project symfony/skeleton "/tmp/symfony" --no-interaction --no-progress --no-install
+    cp -a "/tmp/symfony/." "/var/www/"
+    rm -rf "/tmp/symfony"
 
-if [ ! -f "${PROJECT_DIR}/composer.json" ]; then
-    rm -rf "${TEMP_DIR}"
-    composer create-project symfony/skeleton "${TEMP_DIR}"
-    cp -a "${TEMP_DIR}/." "${PROJECT_DIR}/"
-    rm -rf "${TEMP_DIR}"
-
-    echo "Symfony was installed in ${PROJECT_DIR}."
+    echo "Symfony was installed in /var/www/."
 else
-    echo "Symfony is already installed in ${PROJECT_DIR}."
+    echo "Symfony is already installed in /var/www/."
 fi
 
 chown -R www-data:www-data \
-    "${PROJECT_DIR}/var" \
-    "${PROJECT_DIR}/vendor"
+    "/var/www/var" \
+    "/var/www/vendor"
